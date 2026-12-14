@@ -111,7 +111,7 @@ jobs:
       # DOWNLOAD UOSSERVER INSTALLER
       - name: download
         run: |
-          wget -q --show-progress --progress=bar:force -O /tmp/uosserver $(curl -s "https://fw-update.ubnt.com/api/firmware?filter=eq~~product~~unifi-os-server&filter=eq~~platform~~linux-${{ env.DOWNLOAD_ARCH }}&filter=eq~~channel~~release&sort=-version" | jq -r "._embedded.firmware[] | select(.version | test(\"v${{ github.event.inputs.version }}\")) | ._links.data.href")
+          wget -q --show-progress --progress=bar:force -O /tmp/uosserver $(curl -fsSL --retry 3 "https://fw-update.ubnt.com/api/firmware?filter=eq~~product~~unifi-os-server&filter=eq~~platform~~linux-${{ env.DOWNLOAD_ARCH }}&filter=eq~~channel~~release&sort=-version" | jq -r "._embedded.firmware[] | select(.version | test(\"v${{ github.event.inputs.version }}\")) | ._links.data.href")
           chmod +x /tmp/uosserver
 
       # EXECUTE INSTALLER AND IGNORE FAILURE TO START
