@@ -4,7 +4,7 @@
   "name": "uosserver",
   "root": "/",
   "semver": {
-    "version": "6.0.24"
+    "version": "6.0.27"
   },
   "readme": {
     "description": "run Unifi OS server as a container",
